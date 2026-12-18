@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230c202a%22/%3E%3Cpath%20d%3D%22M8%206h16v20l-4-2-4%202-4-2-4%202z%22%20fill%3D%22%23ddea9a%22/%3E%3Cpath%20d%3D%22M11%2011h10m-10%204h10m-10%204h5%22%20stroke%3D%22%230c202a%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sous-titres et chevauchement · Calculs et tests — Edikka</title>
+<meta name="description" content="Rejouez sept durées pour un sous-titre fictif de 22 caractères. Vérifiez le débit, les chevauchements, les pauses et le contraste avec les tests Edikka.">
+<link rel="stylesheet" href="proof.css">
+<link rel="canonical" href="https://edikkaweb.github.io/video-accessibility-lab/">
+<link rel="alternate" hreflang="fr" href="https://edikkaweb.github.io/video-accessibility-lab/">
+<link rel="alternate" hreflang="en" href="https://edikkaweb.github.io/video-accessibility-lab/index-en.html">
+<link rel="alternate" hreflang="x-default" href="https://edikkaweb.github.io/video-accessibility-lab/">
+</head>
+<body>
+<main>
+<nav aria-label="Langue"><strong>EDIKKA · VIDÉO</strong><a lang="en" hreflang="en" href="index-en.html">English</a></nav>
+<section>
+<p class="edition">Preuves · 18 décembre 2026</p>
+<h1>Une milliseconde de trop. Les sous-titres se chevauchent.</h1>
+<p>À 5,999 s, 6 s et 6,001 s, le débit affiché est identique. Pour savoir si deux sous-titres se chevauchent, comparez leurs horaires avant tout arrondi.</p>
+<a class="cta" href="https://www.edikka.com/bibliotheque/accessibilite-video-rgaa#sous-titres">Tester les durées sur Edikka</a>
+</section>
+<section>
+<h2>Sept durées pour 22 caractères</h2>
+<samp class="cue">[Un tramway approche.]</samp>
+<p>Ce texte fictif apparaît à 10,500 s. Le suivant arrive à 16,500 s. Pour calculer le débit, divisez 22 par la durée en secondes. Les crochets, les deux espaces et le point comptent.</p>
+<table>
+<caption>Intervalle entre la fin du texte et le début du suivant</caption>
+<thead><tr><th scope="col">Durée</th><th scope="col">Car./s</th><th scope="col">Résultat</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 s</th><td>22</td><td>5 s libres</td></tr>
+<tr><th scope="row">1,2 s</th><td>18,33</td><td>4,8 s libres</td></tr>
+<tr><th scope="row">2 s</th><td>11</td><td>4 s libres</td></tr>
+<tr><th scope="row">5,999 s</th><td>3,67</td><td>1 ms libre</td></tr>
+<tr class="exact"><th scope="row">6 s</th><td>3,67</td><td>Aucun intervalle</td></tr>
+<tr><th scope="row">6,001 s</th><td>3,67</td><td>Chevauchement de 1 ms</td></tr>
+<tr><th scope="row">8 s</th><td>2,75</td><td>Chevauchement de 2 s</td></tr>
+</tbody>
+</table>
+<p>À 6 s, le premier texte disparaît au moment où le suivant apparaît. À 6,001 s, les deux sont présents pendant 1 ms. Ce calcul ne permet pas de savoir si le texte a été compris.</p>
+</section>
+<section>
+<h2>Deux autres pièges à vérifier</h2>
+<p><strong>Audiodescription.</strong> Un arrêt de 1,5 s à la troisième seconde décale la suite. La pause prévue à 7 s commence à 8,5 s dans la version décrite. Si elle dure 2,5 s, la lecture reprend à 11 s.</p>
+<p><strong>Contraste.</strong> Sur blanc, la couleur <code>#959595</code> donne un rapport de 2,9953 pour 1 environ. L’affichage arrondi à 3,00 cache une valeur inférieure à 3.</p>
+</section>
+<section>
+<h2>Reproduire les calculs</h2>
+<p>Téléchargez et extrayez le dépôt puis lancez <code>node replay.mjs</code> avec Node.js 22 ou plus récent. Les tests fonctionnent hors ligne. Ils vérifient les deux langues, les accents, les durées, trois pauses et cinq couleurs.</p>
+<ul>
+<li><a href="https://github.com/edikkaweb/video-accessibility-lab">Ouvrir les sources et le protocole sur GitHub</a></li>
+<li><a href="examples.json">Consulter les exemples fictifs (JSON)</a></li>
+<li><a href="engine.mjs">Lire le code des calculs</a></li>
+<li><a href="replay.mjs">Comparer les résultats attendus et les tests</a></li>
+<li><a href="SHA256SUMS">Vérifier les empreintes SHA-256</a></li>
+</ul>
+<p>Les données sont inventées pour tester la méthode. Elles ne reproduisent pas les mesures des films étudiés sur Edikka et ne permettent pas de conclure à une conformité RGAA.</p>
+</section>
+<footer><p>Edikka · Bertrand Morel</p></footer>
+</main>
+</body>
+</html>

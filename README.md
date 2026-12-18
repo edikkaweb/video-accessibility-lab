@@ -2,6 +2,8 @@
 
 [Essayer les deux durées sur Edikka](https://www.edikka.com/bibliotheque/accessibilite-video-rgaa#sous-titres) · [Try both timings on Edikka](https://www.edikka.com/en/library/video-accessibility-rgaa#sous-titres)
 
+[Preuves en français](https://edikkaweb.github.io/video-accessibility-lab/) · [Evidence in English](https://edikkaweb.github.io/video-accessibility-lab/index-en.html)
+
 **Une seconde suffit-elle pour lire 22 caractères ?** Essayez d’abord les deux durées sur Edikka. Ici, vous pouvez refaire les calculs avec un exemple inventé et vérifier ce qui se passe à une milliseconde près.
 
 **Is one second enough to read 22 characters?** Try both timings on Edikka first. Use the fictional example below to reproduce the calculations and check the effect of a single millisecond.

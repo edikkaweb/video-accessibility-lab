@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230c202a%22/%3E%3Cpath%20d%3D%22M8%206h16v20l-4-2-4%202-4-2-4%202z%22%20fill%3D%22%23ddea9a%22/%3E%3Cpath%20d%3D%22M11%2011h10m-10%204h10m-10%204h5%22%20stroke%3D%22%230c202a%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption timing and overlap · Calculations and tests — Edikka</title>
+<meta name="description" content="Replay seven timings for a fictional 22-character caption. Check reading rates, overlaps, audio description pauses and contrast with Edikka’s offline tests.">
+<link rel="stylesheet" href="proof.css">
+<link rel="canonical" href="https://edikkaweb.github.io/video-accessibility-lab/index-en.html">
+<link rel="alternate" hreflang="fr" href="https://edikkaweb.github.io/video-accessibility-lab/">
+<link rel="alternate" hreflang="en" href="https://edikkaweb.github.io/video-accessibility-lab/index-en.html">
+<link rel="alternate" hreflang="x-default" href="https://edikkaweb.github.io/video-accessibility-lab/">
+</head>
+<body>
+<main>
+<nav aria-label="Language"><strong>EDIKKA · VIDEO</strong><a lang="fr" hreflang="fr" href="./">Français</a></nav>
+<section>
+<p class="edition">Evidence file · 18 December 2026</p>
+<h1>One millisecond too long. The captions overlap.</h1>
+<p>At 5.999 s, 6 s and 6.001 s, the displayed rate is identical. To check for overlap, compare the cue times before rounding.</p>
+<a class="cta" href="https://www.edikka.com/en/library/video-accessibility-rgaa#sous-titres">Try both timings on Edikka</a>
+</section>
+<section>
+<h2>Seven timings for 22 characters</h2>
+<samp class="cue">[The tram approaches.]</samp>
+<p>This fictional caption starts at 10.500 s. The next one starts at 16.500 s. To calculate the rate, divide 22 by the duration in seconds. Count the brackets, both spaces and the full stop.</p>
+<table>
+<caption>Time between the end of one cue and the start of the next</caption>
+<thead><tr><th scope="col">Duration</th><th scope="col">Chars/s</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 s</th><td>22</td><td>5 s gap</td></tr>
+<tr><th scope="row">1.2 s</th><td>18.33</td><td>4.8 s gap</td></tr>
+<tr><th scope="row">2 s</th><td>11</td><td>4 s gap</td></tr>
+<tr><th scope="row">5.999 s</th><td>3.67</td><td>1 ms gap</td></tr>
+<tr class="exact"><th scope="row">6 s</th><td>3.67</td><td>No gap</td></tr>
+<tr><th scope="row">6.001 s</th><td>3.67</td><td>1 ms overlap</td></tr>
+<tr><th scope="row">8 s</th><td>2.75</td><td>2 s overlap</td></tr>
+</tbody>
+</table>
+<p>At 6 s, one caption ends as the next starts. At 6.001 s, the two cues overlap for 1 ms. These numbers cannot tell us whether the reader understood the caption.</p>
+</section>
+<section>
+<h2>Two more checks</h2>
+<p><strong>Audio description.</strong> A 1.5 s freeze at the third second shifts the rest of the timeline. A pause at 7 s in the source starts at 8.5 s in the described edit. If it lasts 2.5 s, playback resumes at 11 s.</p>
+<p><strong>Contrast.</strong> On white, <code>#959595</code> gives a ratio of about 2.9953 to 1. The rounded display of 3.00 hides a value below 3.</p>
+</section>
+<section>
+<h2>Reproduce the calculations</h2>
+<p>Download and extract the repository and run <code>node replay.mjs</code> with Node.js 22 or later. These offline tests cover both languages, accents, timings, three pauses and five colours.</p>
+<ul>
+<li><a href="https://github.com/edikkaweb/video-accessibility-lab">Open the source and protocol on GitHub</a></li>
+<li><a href="examples.json">Inspect the fictional examples (JSON)</a></li>
+<li><a href="engine.mjs">Read the calculation code</a></li>
+<li><a href="replay.mjs">Compare expected results and tests</a></li>
+<li><a href="SHA256SUMS">Check the SHA-256 digests</a></li>
+</ul>
+<p>These synthetic examples test the method. They do not reproduce the film measurements on Edikka or establish RGAA compliance.</p>
+</section>
+<footer><p>Edikka · Bertrand Morel</p></footer>
+</main>
+</body>
+</html>
