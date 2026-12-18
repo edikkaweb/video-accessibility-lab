@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "captions": {
+    "fr": "[Un tramway approche.]",
+    "en": "[The tram approaches.]"
+  },
+  "clock": {"startMs": 10500, "markerMs": 10750, "nextStartMs": 16500},
+  "durationsMs": [1000, 1200, 2000, 5999, 6000, 6001, 8000],
+  "pauses": [
+    {"sourceMs": 3000, "durationMs": 1500},
+    {"sourceMs": 7000, "durationMs": 2500},
+    {"sourceMs": 12000, "durationMs": 1000}
+  ],
+  "colours": ["#FFFFFF", "#959595", "#777777", "#767676", "#000000"]
+}
